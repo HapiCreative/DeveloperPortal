@@ -53,7 +53,7 @@ export default async function ApiReferencePage({ params }: Props) {
     );
   }
 
-  // Derive the product key from the spec path (e.g., "/specs/product-a.yaml" -> "product-a")
+  // Derive the product key from the spec path (e.g., "/specs/payment-gateway.yaml" -> "payment-gateway")
   const specKey = product.openapiSpecPath
     .replace(/^\/specs\//, "")
     .replace(/\.(yaml|yml|json)$/, "");

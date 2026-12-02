@@ -56,7 +56,7 @@ async function main() {
   const products = await Promise.all([
     prisma.product.upsert({
       where: { slug: "payment-gateway" },
-      update: {},
+      update: { openapiSpecPath: "/specs/payment-gateway.yaml" },
       create: {
         slug: "payment-gateway",
         name: "Payment Gateway",
@@ -66,6 +66,7 @@ async function main() {
         visibility: "PUBLIC",
         interactionTypes: ["api", "sdk"],
         currentVersion: "v3.2.0",
+        openapiSpecPath: "/specs/payment-gateway.yaml",
         sortOrder: 1,
       },
     }),
