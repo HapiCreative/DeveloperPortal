@@ -3,7 +3,9 @@
 import { ApiReferenceReact } from "@scalar/api-reference-react";
 import "@scalar/api-reference-react/style.css";
 import { useTheme } from "next-themes";
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
+
+const subscribe = () => () => {};
 
 interface ApiReferenceViewerProps {
   specUrl?: string;
@@ -15,11 +17,11 @@ export function ApiReferenceViewer({
   specContent,
 }: ApiReferenceViewerProps) {
   const { resolvedTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  const mounted = useSyncExternalStore(
+    subscribe,
+    () => true,
+    () => false,
+  );
 
   if (!mounted) {
     return (
@@ -29,16 +31,21 @@ export function ApiReferenceViewer({
     );
   }
 
+  const theme = resolvedTheme === "dark" ? "dark" : "light";
+
   return (
     <div className="scalar-wrapper">
+      {/* Scalar only applies forceDarkModeState on first load, so remount
+          the viewer when the site theme changes. It restores the section
+          from the URL hash on load. */}
       <ApiReferenceReact
+        key={theme}
         configuration={{
           url: specUrl,
           content: specContent,
           layout: "modern",
           theme: "none",
-          forceDarkModeState:
-            resolvedTheme === "dark" ? "dark" : "light",
+          forceDarkModeState: theme,
           hideDarkModeToggle: true,
           showSidebar: true,
           hideTestRequestButton: false,
