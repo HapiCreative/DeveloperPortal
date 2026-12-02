@@ -6,6 +6,10 @@ const nextConfig: NextConfig = {
   // of Next's bundled React, causing "Invalid hook call" / null `useState`.
   // Transpiling it forces it into the bundle so it shares Next's React.
   transpilePackages: ["next-mdx-remote"],
+  // The local dev setup serves the app at https://developer-portal.test:7443 (via
+  // Homeport). Next.js 16 blocks dev-only resources (HMR, etc.) from origins other
+  // than localhost, which stops the page from hydrating, so allow that host.
+  allowedDevOrigins: ["developer-portal.test", "*.developer-portal.test"],
 };
 
 export default nextConfig;
