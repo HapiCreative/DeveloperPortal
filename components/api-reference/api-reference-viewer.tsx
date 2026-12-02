@@ -31,16 +31,21 @@ export function ApiReferenceViewer({
     );
   }
 
+  const theme = resolvedTheme === "dark" ? "dark" : "light";
+
   return (
     <div className="scalar-wrapper">
+      {/* Scalar only applies forceDarkModeState on first load, so remount
+          the viewer when the site theme changes. It restores the section
+          from the URL hash on load. */}
       <ApiReferenceReact
+        key={theme}
         configuration={{
           url: specUrl,
           content: specContent,
           layout: "modern",
           theme: "none",
-          forceDarkModeState:
-            resolvedTheme === "dark" ? "dark" : "light",
+          forceDarkModeState: theme,
           hideDarkModeToggle: true,
           showSidebar: true,
           hideTestRequestButton: false,
