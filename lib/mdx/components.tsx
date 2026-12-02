@@ -7,8 +7,18 @@ import { CopyButton } from "@/components/ui/copy-button";
 import { CodeBlock } from "@/components/ui/code-block";
 import {
   useLanguage,
+  LANGUAGE_LABELS,
+  SUPPORTED_LANGUAGES,
   type SupportedLanguage,
 } from "@/lib/mdx/language-context";
+
+/** Maps a tab label written as a key ("node") or display name ("Node.js") to a supported language. */
+function toSupportedLanguage(label: string): SupportedLanguage | undefined {
+  const lower = label.toLowerCase();
+  return SUPPORTED_LANGUAGES.find(
+    (lang) => lang === lower || LANGUAGE_LABELS[lang].toLowerCase() === lower
+  );
+}
 
 // When true, Pre renders a bare <pre> without wrapper/header (CodeGroup provides its own)
 const CodeGroupContext = createContext(false);
@@ -386,11 +396,13 @@ function CodeGroup({ children }: CodeGroupProps) {
   const tabInfo = useMemo(() => {
     return tabs.map((tab, i) => {
       // Look deep into the tree (Figure → Pre → Code) for label/language
-      const label =
+      const rawLabel =
         findPropDeep(tab, "data-label") ??
         findPropDeep(tab, "data-language") ??
         `Tab ${i + 1}`;
-      const langKey = label.toLowerCase().replace(/[^a-z]/g, "");
+      const language = toSupportedLanguage(rawLabel);
+      const label = language ? LANGUAGE_LABELS[language] : rawLabel;
+      const langKey = language ?? rawLabel.toLowerCase().replace(/[^a-z]/g, "");
       return { label, langKey };
     });
   }, [tabs]);

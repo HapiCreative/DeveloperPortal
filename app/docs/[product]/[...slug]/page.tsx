@@ -4,6 +4,7 @@ import remarkGfm from "remark-gfm";
 import rehypeSlug from "rehype-slug";
 // rehypeAutolinkHeadings removed — createHeading in mdx/components.tsx handles anchor links
 import rehypePrettyCode from "rehype-pretty-code";
+import { rehypeCodeLabel } from "@/lib/mdx/rehype-code-label";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ChevronLeft, ChevronRight, Pencil } from "lucide-react";
@@ -90,6 +91,7 @@ export default async function DocPage({ params }: Props) {
       remarkPlugins: [remarkGfm],
       rehypePlugins: [
         rehypeSlug,
+        rehypeCodeLabel,
         [
           rehypePrettyCode,
           {

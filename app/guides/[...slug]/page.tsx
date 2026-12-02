@@ -3,6 +3,7 @@ import { serialize } from "next-mdx-remote/serialize";
 import remarkGfm from "remark-gfm";
 import rehypeSlug from "rehype-slug";
 import rehypePrettyCode from "rehype-pretty-code";
+import { rehypeCodeLabel } from "@/lib/mdx/rehype-code-label";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Clock, Pencil } from "lucide-react";
@@ -117,6 +118,7 @@ export default async function GuidePage({ params }: Props) {
       remarkPlugins: [remarkGfm],
       rehypePlugins: [
         rehypeSlug,
+        rehypeCodeLabel,
         [
           rehypePrettyCode,
           {
