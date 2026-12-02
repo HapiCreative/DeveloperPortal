@@ -19,10 +19,6 @@ info:
     - `X-RateLimit-Limit` — Maximum requests per window
     - `X-RateLimit-Remaining` — Requests remaining in current window
     - `X-RateLimit-Reset` — Unix timestamp when the window resets
-  contact:
-    name: API Support
-    email: api-support@example.com
-    url: https://developer.example.com/support
 
 servers:
   - url: https://api.example.com/v2

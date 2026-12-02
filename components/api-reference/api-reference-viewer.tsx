@@ -50,9 +50,15 @@ export function ApiReferenceViewer({
           showSidebar: true,
           hideTestRequestButton: false,
           defaultOpenAllTags: true,
+          // Scalar shows its developer toolbar and "Ask AI Agent" on localhost by default
+          showDeveloperTools: "never",
+          agent: { disabled: true },
           _integration: "nextjs",
           withDefaultFonts: false,
           customCss: `
+            .darklight-reference a[href*="scalar.com"] {
+              display: none;
+            }
             .scalar-api-reference {
               --scalar-font: 'Inter', ui-sans-serif, system-ui, sans-serif;
               --scalar-font-code: 'JetBrains Mono', ui-monospace, monospace;
